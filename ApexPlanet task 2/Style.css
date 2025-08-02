@@ -1,0 +1,179 @@
+:root {
+  --main-bg: #181824;
+  --accent: #4a90e2;
+  --card-bg: #222236;
+  --input-bg: #30304a;
+  --text: #f5f5f7;
+  --danger: #ff6464;
+  --success: #58d68d;
+}
+
+body {
+  background: var(--main-bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem;
+  background: var(--card-bg);
+}
+header h1 {
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 2rem;
+}
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+nav a:hover {
+  color: var(--success);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 1rem;
+}
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(74,144,226,0.09);
+  padding: 2rem;
+}
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+.input-group label {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 5px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: 2px solid var(--accent);
+}
+.error {
+  color: var(--danger);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.success {
+  color: var(--success);
+  font-size: 0.97rem;
+  margin-bottom: 0.5rem;
+}
+
+button,
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 2rem;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover,
+.btn:hover {
+  background: var(--success);
+}
+
+/* TO-DO LIST */
+.todo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.add-task-container {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.add-task-container input {
+  flex: 1;
+  padding: 0.9rem;
+}
+ul.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ul.todo-list li {
+  background: var(--input-bg);
+  margin-bottom: 0.8rem;
+  padding: 1rem;
+  border-radius: 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.12rem;
+}
+ul.todo-list li.completed {
+  text-decoration: line-through;
+  color: #aaa;
+  background: #353553;
+}
+.todo-list .remove-btn {
+  background: none;
+  color: var(--danger);
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.15s;
+}
+.todo-list .remove-btn:hover {
+  color: #fff;
+  background: var(--danger);
+  border-radius: 3px;
+  padding: 0 0.3rem;
+}
+
+/* Responsive Header */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .container {
+    padding: 0.5rem;
+  }
+}
